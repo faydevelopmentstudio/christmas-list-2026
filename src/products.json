@@ -1,0 +1,355 @@
+[
+  {
+    "id": "B0FMD2Z3N2",
+    "amazonUrl": "https://a.co/d/03V019Pw",
+    "name": "Logitech Alto Keys K98M Wireless Mechanical Keyboard",
+    "brand": "Logitech",
+    "category": "Computer accessories",
+    "configuration": "Off-White · US QWERTY",
+    "description": "A wireless mechanical keyboard with a cushioned gasket, swappable switches and white backlighting.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "920-013576"
+      },
+      {
+        "label": "Layout",
+        "value": "98 keys, US QWERTY"
+      },
+      {
+        "label": "Connection",
+        "value": "Bluetooth or Logi Bolt USB receiver"
+      },
+      {
+        "label": "Charging",
+        "value": "USB-C"
+      },
+      {
+        "label": "Switches",
+        "value": "Hot-swappable Marble switches"
+      }
+    ],
+    "image": {
+      "src": "https://resource.logitech.com/c_limit,w_720,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/keyboards/alto-keys-k98m/gallery/offwhite/new/alto-keys-k98m-off-white-gallery1-us.png",
+      "alt": "Off-white Logitech Alto Keys K98M keyboard in US layout",
+      "source": {
+        "label": "Photo from Logitech",
+        "url": "https://www.logitech.com/en-us/shop/p/alto-keys-k98m.920-013576"
+      }
+    },
+    "priceUsd": 90.24,
+    "priceVerifiedOn": "2026-11-26",
+    "priceSource": {
+      "label": "Amazon price via TrackPin",
+      "url": "https://trackpin.co/p/B0FMD2Z3N2"
+    },
+    "detailsSource": {
+      "label": "Logitech product details",
+      "url": "https://www.logitech.com/en-us/shop/p/alto-keys-k98m.920-013576"
+    }
+  },
+  {
+    "id": "B0D9Q542SF",
+    "amazonUrl": "https://a.co/d/0bPtYM8k",
+    "name": "Huuger L-Shaped Office Desk with Power Outlets & 3 Drawers",
+    "brand": "Huuger",
+    "category": "Home office",
+    "configuration": "47-inch · Rustic Brown",
+    "description": "A corner desk with built-in power, three drawers and open shelving for a home office.",
+    "specs": [
+      {
+        "label": "Desktop width",
+        "value": "47.2 inches"
+      },
+      {
+        "label": "Layout",
+        "value": "L-shaped"
+      },
+      {
+        "label": "Storage",
+        "value": "3 drawers and shelves"
+      },
+      {
+        "label": "Power",
+        "value": "4 AC outlets, USB-A and USB-C"
+      },
+      {
+        "label": "Finish",
+        "value": "Rustic Brown"
+      }
+    ],
+    "image": null,
+    "priceUsd": 79.99,
+    "priceVerifiedOn": "2026-11-26",
+    "priceSource": {
+      "label": "Amazon price via BasketPrice",
+      "url": "https://www.basketprice.com/p/huuger-l-shaped-office-desk-with-power-outlets-3-drawers"
+    },
+    "detailsSource": {
+      "label": "Amazon product details",
+      "url": "https://a.co/d/0bPtYM8k"
+    }
+  },
+  {
+    "id": "B0G8KLQ64L",
+    "amazonUrl": "https://a.co/d/09oFCGsA",
+    "name": "SanDisk Ultra 64 GB microSD UHS-I Card",
+    "brand": "SanDisk",
+    "category": "Memory cards",
+    "configuration": "64 GB · With SD adapter",
+    "description": "A microSD card for Full HD video and extra storage in compatible devices. Includes an SD adapter.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "SDSQUJQ-064G-GZ6MA"
+      },
+      {
+        "label": "Capacity",
+        "value": "64 GB"
+      },
+      {
+        "label": "Read speed",
+        "value": "Up to 145 MB/s"
+      },
+      {
+        "label": "Speed class",
+        "value": "U1, Class 10, V10"
+      },
+      {
+        "label": "Interface",
+        "value": "UHS-I"
+      }
+    ],
+    "image": {
+      "src": "https://www.sandisk.com/content/dam/sandisk/en-us/assets/products/memory-cards/sandisk-ultra-microsd-uhs-i-v10/gallery/ultra-microsd-uhs-i-v10-64gb-front.png.wdthumb.500.500.png",
+      "alt": "SanDisk Ultra 64 GB microSD card",
+      "source": {
+        "label": "Photo from SanDisk",
+        "url": "https://www.sandisk.com/products/memory-cards/microsd-cards/sandisk-ultra-microsd-uhs-i-v10?sku=SDSQUJQ-064G-GZ6MA"
+      }
+    },
+    "priceUsd": 21.99,
+    "priceVerifiedOn": "2026-11-26",
+    "priceSource": {
+      "label": "Amazon price via BirdXDeal",
+      "url": "https://www.birdxdeal.com/p.php?id=127752"
+    },
+    "detailsSource": {
+      "label": "SanDisk product details",
+      "url": "https://www.sandisk.com/products/memory-cards/microsd-cards/sandisk-ultra-microsd-uhs-i-v10?sku=SDSQUJQ-064G-GZ6MA"
+    }
+  },
+  {
+    "id": "B0BZS4G11Z",
+    "amazonUrl": "https://a.co/d/0eD43GOt",
+    "name": "Gigastone 64 GB 4K Camera Extreme SDXC Card",
+    "brand": "Gigastone",
+    "category": "Memory cards",
+    "configuration": "64 GB · With mini case",
+    "description": "A full-size SDXC card for 4K video and stills in compatible cameras.",
+    "specs": [
+      {
+        "label": "Capacity",
+        "value": "64 GB"
+      },
+      {
+        "label": "Card format",
+        "value": "Full-size SDXC"
+      },
+      {
+        "label": "Speed class",
+        "value": "V30, U3"
+      },
+      {
+        "label": "Application class",
+        "value": "A2"
+      }
+    ],
+    "image": null,
+    "priceUsd": null,
+    "priceVerifiedOn": null,
+    "priceSource": null,
+    "detailsSource": {
+      "label": "Product ID match at CamelCamelCamel",
+      "url": "https://camelcamelcamel.com/product/B0BZS4G11Z"
+    }
+  },
+  {
+    "id": "B0GL125MWG",
+    "amazonUrl": "https://a.co/d/0eayEI21",
+    "name": "PULWTOP 11-in-1 USB-C Docking Station with Vertical Stand",
+    "brand": "PULWTOP",
+    "category": "Cables & connectivity",
+    "configuration": "Gray · BD216C",
+    "description": "A vertical laptop stand with ports for two displays, wired networking and USB accessories.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "BD216C"
+      },
+      {
+        "label": "Display outputs",
+        "value": "2 × HDMI, up to 4K at 60 Hz"
+      },
+      {
+        "label": "USB data",
+        "value": "Up to 10 Gbps on Gen 2 ports"
+      },
+      {
+        "label": "Ethernet",
+        "value": "Gigabit"
+      },
+      {
+        "label": "Power input",
+        "value": "Up to 100 W USB-C PD"
+      },
+      {
+        "label": "Host compatibility",
+        "value": "Compatible Windows USB-C laptops"
+      }
+    ],
+    "image": {
+      "src": "https://pulwtop.com/cdn/shop/files/01_1_6bcfffe0-f12d-478c-8ea2-5757c2f94672.webp?v=1751512221&width=720",
+      "alt": "Gray PULWTOP BD216C USB-C docking stand",
+      "source": {
+        "label": "Photo from PULWTOP",
+        "url": "https://pulwtop.com/products/docking-station-bd216c"
+      }
+    },
+    "priceUsd": 79.91,
+    "priceVerifiedOn": "2026-11-26",
+    "priceSource": {
+      "label": "Amazon price via TrackPin",
+      "url": "https://trackpin.co/p/B0GL125MWG"
+    },
+    "detailsSource": {
+      "label": "PULWTOP product details",
+      "url": "https://pulwtop.com/products/docking-station-bd216c"
+    }
+  },
+  {
+    "id": "B07TDH11BJ",
+    "amazonUrl": "https://a.co/d/0hYQg9AQ",
+    "name": "Highwings 4K HDMI 2.0 Cable",
+    "brand": "Highwings",
+    "category": "Cables & connectivity",
+    "configuration": "6.6 ft · Braided",
+    "description": "A braided HDMI cable for connecting a compatible device to a monitor or TV.",
+    "specs": [
+      {
+        "label": "Length",
+        "value": "6.6 ft (2 m)"
+      },
+      {
+        "label": "Connection",
+        "value": "HDMI 2.0"
+      },
+      {
+        "label": "Video",
+        "value": "Up to 4K at 60 Hz"
+      },
+      {
+        "label": "Bandwidth",
+        "value": "18 Gbps"
+      },
+      {
+        "label": "Features",
+        "value": "HDR, ARC and HDCP 2.2"
+      }
+    ],
+    "image": {
+      "src": "https://highwings.com/cdn/shop/files/21.jpg?v=1773221408&width=700",
+      "alt": "Braided Highwings HDMI cable with gold-plated connectors",
+      "source": {
+        "label": "Photo from Highwings",
+        "url": "https://highwings.com/products/hdmi-cable-6-6-ft-highwings-4k-hdmi-2-0-cord-with-high-speed-no-flickering-nylon-braided-gold-plated-connectors-hdr-ethernet-arc-3d-hdcp-2-2-compatible-with-4k-tvs-monitor-streaming-device?variant=43849695395928"
+      }
+    },
+    "priceUsd": 5.69,
+    "priceVerifiedOn": "2026-11-26",
+    "priceSource": {
+      "label": "Amazon price via ParseShelf",
+      "url": "https://app.parseshelf.com/best-sellers/pc/172456-computer-accessories-and-peripherals/?range=7d"
+    },
+    "detailsSource": {
+      "label": "Highwings product details",
+      "url": "https://highwings.com/products/hdmi-cable-6-6-ft-highwings-4k-hdmi-2-0-cord-with-high-speed-no-flickering-nylon-braided-gold-plated-connectors-hdr-ethernet-arc-3d-hdcp-2-2-compatible-with-4k-tvs-monitor-streaming-device?variant=43849695395928"
+    }
+  },
+  {
+    "id": "B07SQZCYTL",
+    "amazonUrl": "https://a.co/d/06f6SiQN",
+    "name": "NICETOWN Blackout Curtains",
+    "brand": "NICETOWN",
+    "category": "Home & living",
+    "configuration": "Black · 52 × 72 in · 2 panels",
+    "description": "A pair of black blackout curtain panels for a bedroom.",
+    "specs": [
+      {
+        "label": "Color",
+        "value": "Black"
+      },
+      {
+        "label": "Size",
+        "value": "52 in wide × 72 in long per panel"
+      },
+      {
+        "label": "Pack size",
+        "value": "2 panels"
+      }
+    ],
+    "image": null,
+    "priceUsd": null,
+    "priceVerifiedOn": null,
+    "priceSource": null,
+    "detailsSource": {
+      "label": "Amazon product details",
+      "url": "https://a.co/d/06f6SiQN"
+    }
+  },
+  {
+    "id": "B0DPGYKH7G",
+    "amazonUrl": "https://a.co/d/0b4Tm65F",
+    "name": "MINISFORUM DEG1 eGPU Dock",
+    "brand": "MINISFORUM",
+    "category": "Computer accessories",
+    "configuration": "DEG1 · Black",
+    "description": "An external graphics card dock for compatible computers with an OCuLink port.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "DEG1"
+      },
+      {
+        "label": "Host connection",
+        "value": "OCuLink"
+      },
+      {
+        "label": "Interface",
+        "value": "PCIe 4.0 ×4"
+      },
+      {
+        "label": "Power supply support",
+        "value": "ATX or SFX"
+      }
+    ],
+    "image": {
+      "src": "https://www.minisforum.com/cdn/shop/files/05b334b29cb0ae3a40b915520e75ba8e_1200x1200.jpg?v=1736415307&width=720",
+      "alt": "Black MINISFORUM DEG1 external graphics card dock",
+      "source": {
+        "label": "Photo from MINISFORUM",
+        "url": "https://www.minisforum.com/products/minisforum-deg1-egpu-dock"
+      }
+    },
+    "priceUsd": 119,
+    "priceVerifiedOn": "2026-11-26",
+    "priceSource": {
+      "label": "Amazon price via TrackPin",
+      "url": "https://trackpin.co/p/B0DPGYKH7G"
+    },
+    "detailsSource": {
+      "label": "MINISFORUM product details",
+      "url": "https://www.minisforum.com/products/minisforum-deg1-egpu-dock"
+    }
+  }
+]
