@@ -123,7 +123,14 @@
         "value": "Rustic Brown"
       }
     ],
-    "image": null,
+    "image": {
+      "src": "art/huuger-l-shaped-desk.jpg",
+      "alt": "Rustic brown L-shaped desk with three drawers, open shelves, and built-in power outlets.",
+      "source": {
+        "label": "Provided product photo",
+        "url": "art/huuger-l-shaped-desk.jpg"
+      }
+    },
     "priceUsd": 79.99,
     "priceVerifiedOn": "2026-11-26",
     "priceSource": {
@@ -210,7 +217,14 @@
         "value": "A2"
       }
     ],
-    "image": null,
+    "image": {
+      "src": "art/gigastone-64gb-sdxc-card.jpg",
+      "alt": "Gigastone 64 GB 4K Camera Extreme SDXC memory card",
+      "source": {
+        "label": "Provided product photo",
+        "url": "art/gigastone-64gb-sdxc-card.jpg"
+      }
+    },
     "priceUsd": 34.99,
     "priceVerifiedOn": "2026-11-27",
     "priceSource": {
@@ -346,7 +360,14 @@
         "value": "2 panels"
       }
     ],
-    "image": null,
+    "image": {
+      "src": "art/nicetown-blackout-curtains.jpg",
+      "alt": "NICETOWN black blackout curtain panels",
+      "source": {
+        "label": "Provided product photo",
+        "url": "art/nicetown-blackout-curtains.jpg"
+      }
+    },
     "priceUsd": 24.99,
     "priceVerifiedOn": "2026-11-27",
     "priceSource": {
