@@ -27,7 +27,10 @@ type PricedProduct = Product & {
   priceSource: Source
 }
 
-export const products: readonly Product[] = data
+const binProductIds = new Set(['B0DPGYKH7G', 'B07TDH11BJ'])
+const catalogProducts: readonly Product[] = data
+export const products = catalogProducts.filter(({ id }) => !binProductIds.has(id))
+export const binProducts = catalogProducts.filter(({ id }) => binProductIds.has(id))
 export const priceTiers = [
   { name: 'Stocking Stuffers', hint: 'Under $25', upper: 25, tone: 'sage' },
   { name: 'Affordable Gifts', hint: '$25 to under $75', upper: 75, tone: 'gold' },

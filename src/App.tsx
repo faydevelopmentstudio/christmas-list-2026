@@ -6,7 +6,7 @@ import {
 } from 'lucide-react'
 import { useReducedMotion } from 'motion/react'
 import {
-  hasVerifiedPrice, matchesSearch, money, pendingProducts, priceDate, pricedProducts,
+  binProducts, hasVerifiedPrice, matchesSearch, money, pendingProducts, priceDate, pricedProducts,
   priceTierFor, priceTiers, productName, products, sumPrices,
 } from './catalog'
 import type { Product } from './catalog'
@@ -86,6 +86,31 @@ function PrintList({ selected, purchased }: { selected: string[]; purchased: str
       <p><strong>Estimated total</strong> {totalText} ({priceCoverage})</p>
       <small>{priceDisclaimer} Unverified prices are excluded from totals.</small>
     </div>
+  )
+}
+
+function BinCard({ product }: { product: Product }) {
+  return (
+    <article className="bin-card">
+      {product.image && (
+        <div className="bin-card-media">
+          <img
+            src={product.image.src}
+            alt={product.image.alt}
+            width={720}
+            height={520}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+          />
+        </div>
+      )}
+      <div className="bin-card-copy">
+        <h3>{productName(product)}</h3>
+        {product.configuration && <p className="bin-card-configuration">{product.configuration}</p>}
+        <p>{product.description}</p>
+      </div>
+    </article>
   )
 }
 
@@ -293,6 +318,14 @@ export function App() {
               <span>{priceDisclaimer} Totals include verified prices only. Selections and purchases are saved in this browser.</span>
             </p>
           </section>
+          {binProducts.length > 0 && (
+            <section className="bin-section site-width" aria-labelledby="bin-title">
+              <h2 id="bin-title">Bin</h2>
+              <div className="bin-grid">
+                {binProducts.map((product) => <BinCard key={product.id} product={product} />)}
+              </div>
+            </section>
+          )}
           <BurritoSection />
         </main>
         {preview?.image && <ImagePreview image={preview.image} onClose={() => setPreview(null)} />}
