@@ -423,5 +423,82 @@
       "label": "MINISFORUM product details",
       "url": "https://www.minisforum.com/products/minisforum-deg1-egpu-dock"
     }
+  },
+  {
+    "id": "B0D3F3MWSY",
+    "amazonUrl": "https://www.amazon.com/dp/B0D3F3MWSY",
+    "name": "MOVE SPEED Gold Dual-Interface USB-A and USB-C Flash Drive",
+    "brand": "MOVE SPEED",
+    "category": "Technology & storage",
+    "configuration": "128 GB · Gold · USB-A and USB-C",
+    "description": "A gold zinc-alloy external SSD-style flash drive with USB-A and USB-C connectors, a three-stage push-pull mechanism, and a braided wrist strap.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "WD10"
+      },
+      {
+        "label": "Capacity",
+        "value": "128 GB"
+      },
+      {
+        "label": "Read speed",
+        "value": "Up to 1,000 MB/s"
+      },
+      {
+        "label": "Write speed",
+        "value": "Up to 650 MB/s"
+      },
+      {
+        "label": "Hardware interface",
+        "value": "USB 3.2 Gen 2×2"
+      },
+      {
+        "label": "Connectors",
+        "value": "USB Type-A and USB Type-C"
+      },
+      {
+        "label": "Mechanism",
+        "value": "Three-stage push-pull design"
+      },
+      {
+        "label": "Material and color",
+        "value": "Gold zinc alloy"
+      },
+      {
+        "label": "Dimensions",
+        "value": "2.84 × 0.92 × 0.51 in (D × W × H)"
+      },
+      {
+        "label": "Weight",
+        "value": "1.76 oz"
+      },
+      {
+        "label": "Features",
+        "value": "Plug and play, SSD-level chip, heat management, and 4K ProRes HDR recording support on compatible iPhone models"
+      },
+      {
+        "label": "Warranty",
+        "value": "5 years"
+      }
+    ],
+    "image": {
+      "src": "art/movespeed-gold-dual-interface-flash-drive.png",
+      "alt": "Gold MOVE SPEED flash drive with USB-A and USB-C connectors, a push-pull slider, and braided wrist strap",
+      "source": {
+        "label": "Provided product photo",
+        "url": "art/movespeed-gold-dual-interface-flash-drive.png"
+      }
+    },
+    "priceUsd": 42.49,
+    "priceVerifiedOn": "2026-11-27",
+    "priceSource": {
+      "label": "Amazon price",
+      "url": "https://www.amazon.com/dp/B0D3F3MWSY"
+    },
+    "detailsSource": {
+      "label": "Amazon product details",
+      "url": "https://www.amazon.com/dp/B0D3F3MWSY"
+    }
   }
 ]

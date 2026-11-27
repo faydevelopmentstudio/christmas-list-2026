@@ -27,7 +27,7 @@ type PricedProduct = Product & {
   priceSource: Source
 }
 
-const binProductIds = new Set(['B0DPGYKH7G', 'B07TDH11BJ'])
+const binProductIds = new Set(['B0DPGYKH7G', 'B07TDH11BJ', 'B0G8KLQ64L'])
 const catalogProducts: readonly Product[] = data
 export const products = catalogProducts.filter(({ id }) => !binProductIds.has(id))
 export const binProducts = catalogProducts.filter(({ id }) => binProductIds.has(id))

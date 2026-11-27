@@ -20,6 +20,11 @@ const priceCoverage = `${pricedProducts.length} of ${products.length} prices ver
 const priceDisclaimer = 'Amazon prices may change. Displayed prices are in USD and exclude applicable taxes and shipping.'
 const low = pricedProducts.at(0)
 const high = pricedProducts.at(-1)
+const categories = [...new Set(
+  products
+    .map(({ category }) => category)
+    .filter((category): category is string => !!category),
+)].sort()
 const spotlightProduct: Product = (() => {
   const product = products.find(({ id }) => id === 'B0GL125MWG')
   if (!product) throw new Error('Gift spotlight product B0GL125MWG is missing from the active catalog.')
@@ -129,6 +134,7 @@ export function App() {
   const { theme, snow, selected, purchased } = preferences
   const reducedMotion = useReducedMotion()
   const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('all')
   const [range, setRange] = useState('all')
   const [sort, setSort] = useState<'low' | 'high'>('low')
   const [preview, setPreview] = useState<Product | null>(null)
@@ -153,12 +159,16 @@ export function App() {
 
   const sorted = sort === 'low' ? ascending : descending
   const visiblePriced = sorted.filter((product) =>
+    (category === 'all' || product.category === category) &&
     (range === 'all' || range === priceTierFor(product.priceUsd).tone) &&
     matchesSearch(product, query),
   )
 
   const pending = range === 'all' || range === 'unverified'
-    ? pendingProducts.filter((product) => matchesSearch(product, query))
+    ? pendingProducts.filter((product) =>
+      (category === 'all' || product.category === category) &&
+      matchesSearch(product, query),
+    )
     : []
   const visibleCount = visiblePriced.length + pending.length
 
@@ -292,6 +302,15 @@ export function App() {
                 <input type="search" aria-label="Search gifts" placeholder="Search gifts…" value={query} onChange={(event) => setQuery(event.target.value)} />
               </div>
               <label className="select-field">
+                <Gift size={17} aria-hidden="true" />
+                <span className="sr-only">Gift category</span>
+                <select value={category} onChange={(event) => setCategory(event.target.value)}>
+                  <option value="all">All categories</option>
+                  {categories.map((item) => <option key={item} value={item}>{item}</option>)}
+                </select>
+                <ChevronDown className="select-arrow" size={16} aria-hidden="true" />
+              </label>
+              <label className="select-field">
                 <SlidersHorizontal size={17} aria-hidden="true" />
                 <span className="sr-only">Price range</span>
                 <select value={range} onChange={(event) => setRange(event.target.value)}>
@@ -349,8 +368,8 @@ export function App() {
               <div className="empty-state glass">
                 <Search size={24} aria-hidden="true" />
                 <h3>No gifts match</h3>
-                <p>Try a different search or price range.</p>
-                <button className="button button-quiet" type="button" onClick={() => { setQuery(''); setRange('all') }}>
+                <p>Try a different search, category, or price range.</p>
+                <button className="button button-quiet" type="button" onClick={() => { setQuery(''); setCategory('all'); setRange('all') }}>
                   Reset filters
                 </button>
               </div>

@@ -1,6 +1,6 @@
 # My 2026 Christmas List
 
-A Christmas gift catalog with eight Amazon links, a local shopping checklist, and a burrito request. The site runs entirely in the browser on GitHub Pages.
+A Christmas gift catalog with eight active Amazon gifts, a local shopping checklist, and a burrito request. The site runs entirely in the browser on GitHub Pages.
 
 After deployment, the project will be available at `https://rfaymsasd-droid.github.io/christmas-list-2026/`.
 
@@ -18,6 +18,8 @@ Open the address Vite prints, including the `/christmas-list-2026/` path. Run `n
 ## Update the gifts
 
 The catalog lives in [`src/products.json`](src/products.json). Each entry uses the Amazon product ID as its stable `id` and keeps the original short link in `amazonUrl`. Update the name, brand, category, configuration, description, and `specs` for the linked variant.
+
+Products assigned to the Bin in `src/catalog.ts` stay in the source data for possible restoration but are excluded from active gift counts, estimates, filters, search, and shopping progress.
 
 - For a verified US Amazon price, enter a numeric `priceUsd`, the observation date in `priceVerifiedOn` (YYYY-MM-DD), and a `priceSource` with a label and link. Leave these fields `null` when manual verification is needed.
 - Add `detailsSource` for product specifications. For an image available to embed, enter an HTTPS `src`, a descriptive `alt`, and a source link. Entries with a missing image link to their Amazon listing through the purchase button.
