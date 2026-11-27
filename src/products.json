@@ -1,5 +1,47 @@
 [
   {
+    "id": "B07L4BM851",
+    "amazonUrl": "https://www.amazon.com/dp/B07L4BM851",
+    "name": "Logitech G502 LIGHTSPEED Wireless Gaming Mouse (Black)",
+    "brand": "Logitech G",
+    "category": "Computer accessories",
+    "configuration": "Black · Wireless",
+    "description": "A wireless gaming mouse with a HERO 25K sensor, 11 programmable buttons and adjustable weights.",
+    "specs": [
+      {
+        "label": "Sensor",
+        "value": "HERO 25K"
+      },
+      {
+        "label": "Buttons",
+        "value": "11 programmable buttons"
+      },
+      {
+        "label": "Weight tuning",
+        "value": "Six adjustable weights"
+      },
+      {
+        "label": "Connection",
+        "value": "LIGHTSPEED wireless"
+      }
+    ],
+    "image": {
+      "src": "https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g502-lightspeed-gaming-mouse/g502-lightspeed-gallery-1.png",
+      "alt": "Black Logitech G502 LIGHTSPEED wireless gaming mouse",
+      "source": {
+        "label": "Photo from Logitech G",
+        "url": "https://www.logitechg.com/en-us/shop/p/g502-lightspeed-wireless-gaming-mouse"
+      }
+    },
+    "priceUsd": null,
+    "priceVerifiedOn": null,
+    "priceSource": null,
+    "detailsSource": {
+      "label": "Logitech G product details",
+      "url": "https://www.logitechg.com/en-us/shop/p/g502-lightspeed-wireless-gaming-mouse"
+    }
+  },
+  {
     "id": "B0FMD2Z3N2",
     "amazonUrl": "https://a.co/d/03V019Pw",
     "name": "Logitech Alto Keys K98M Wireless Mechanical Keyboard",
