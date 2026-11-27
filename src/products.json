@@ -33,9 +33,12 @@
         "url": "https://www.logitechg.com/en-us/shop/p/g502-lightspeed-wireless-gaming-mouse"
       }
     },
-    "priceUsd": null,
-    "priceVerifiedOn": null,
-    "priceSource": null,
+    "priceUsd": 74.99,
+    "priceVerifiedOn": "2026-11-27",
+    "priceSource": {
+      "label": "Amazon price",
+      "url": "https://www.amazon.com/dp/B07L4BM851"
+    },
     "detailsSource": {
       "label": "Logitech G product details",
       "url": "https://www.logitechg.com/en-us/shop/p/g502-lightspeed-wireless-gaming-mouse"
@@ -208,9 +211,12 @@
       }
     ],
     "image": null,
-    "priceUsd": null,
-    "priceVerifiedOn": null,
-    "priceSource": null,
+    "priceUsd": 34.99,
+    "priceVerifiedOn": "2026-11-27",
+    "priceSource": {
+      "label": "Amazon price",
+      "url": "https://a.co/d/0eD43GOt"
+    },
     "detailsSource": {
       "label": "Product ID match at CamelCamelCamel",
       "url": "https://camelcamelcamel.com/product/B0BZS4G11Z"
@@ -341,9 +347,12 @@
       }
     ],
     "image": null,
-    "priceUsd": null,
-    "priceVerifiedOn": null,
-    "priceSource": null,
+    "priceUsd": 24.99,
+    "priceVerifiedOn": "2026-11-27",
+    "priceSource": {
+      "label": "Amazon price",
+      "url": "https://a.co/d/06f6SiQN"
+    },
     "detailsSource": {
       "label": "Amazon product details",
       "url": "https://a.co/d/06f6SiQN"
