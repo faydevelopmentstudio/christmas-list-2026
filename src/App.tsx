@@ -10,7 +10,7 @@ import {
   priceTierFor, priceTiers, productName, products, sumPrices,
 } from './catalog'
 import type { Product } from './catalog'
-import { BurritoSection, Countdown, Hero, Snowfall, Wordmark } from './Festive'
+import { art, BurritoSection, Countdown, Hero, Snowfall, Wordmark } from './Festive'
 import { ImagePreview, ProductCard } from './ProductCard'
 import { usePreferences } from './preferences'
 
@@ -25,6 +25,11 @@ const spotlightProduct: Product = (() => {
   if (!product) throw new Error('Gift spotlight product B0GL125MWG is missing from the active catalog.')
   return product
 })()
+const sponsors = [
+  { name: 'FAY DEVELOPMENT', image: `${art}sponsors/fay-development.png`, alt: 'Black hourglass logo with FAY DEVELOPMENT wordmark' },
+  { name: 'Rylan Fay', image: `${art}sponsors/rylan-fay-rf.png`, alt: 'Black RF monogram' },
+  { name: 'Arqyn', image: `${art}sponsors/arqyn.png`, alt: 'Teal-and-silver Arqyn logo' },
+]
 
 function Dashboard() {
   return (
@@ -252,7 +257,8 @@ export function App() {
             </div>
           </section>
 
-          <section className="catalog-section site-width" id="gifts" aria-labelledby="catalog-title" tabIndex={-1}>
+          <div className="catalog-layout site-width">
+            <section className="catalog-section" id="gifts" aria-labelledby="catalog-title" tabIndex={-1}>
             <div className="catalog-heading">
               <div>
                 <div className="section-mark" aria-hidden="true"><Sparkle size={17} /></div>
@@ -354,6 +360,20 @@ export function App() {
               <span>{priceDisclaimer} Totals include verified prices only. Selections and purchases are saved in this browser.</span>
             </p>
           </section>
+          <aside className="sponsor-sidebar" aria-labelledby="sponsors-title">
+            <h2 id="sponsors-title">Sponsors</h2>
+            <ul>
+              {sponsors.map(({ name, image, alt }) => (
+                <li className="sponsor-card glass" key={name}>
+                  <div className="sponsor-logo">
+                    <img src={image} alt={alt} loading="lazy" decoding="async" />
+                  </div>
+                  <p>{name}</p>
+                </li>
+              ))}
+            </ul>
+          </aside>
+          </div>
           {binProducts.length > 0 && (
             <section className="bin-section site-width" aria-labelledby="bin-title">
               <h2 id="bin-title">Bin</h2>
