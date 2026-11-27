@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
-  ArrowDownUp, ArrowDownWideNarrow, ArrowUpWideNarrow, BadgeDollarSign, Check,
+  ArrowDownUp, ArrowDownWideNarrow, ArrowUpRight, ArrowUpWideNarrow, BadgeDollarSign, Check,
   ChevronDown, CircleHelp, Gift, Link2, Moon, Printer, Search, SlidersHorizontal,
   Snowflake, Sparkle, Sun, Wallet, X,
 } from 'lucide-react'
@@ -20,6 +20,11 @@ const priceCoverage = `${pricedProducts.length} of ${products.length} prices ver
 const priceDisclaimer = 'Amazon prices may change. Displayed prices are in USD and exclude applicable taxes and shipping.'
 const low = pricedProducts.at(0)
 const high = pricedProducts.at(-1)
+const spotlightProduct: Product = (() => {
+  const product = products.find(({ id }) => id === 'B0GL125MWG')
+  if (!product) throw new Error('Gift spotlight product B0GL125MWG is missing from the active catalog.')
+  return product
+})()
 
 function Dashboard() {
   return (
@@ -215,6 +220,37 @@ export function App() {
 
         <main>
           <Hero><Dashboard /></Hero>
+
+          <section className="gift-spotlight-section site-width" aria-labelledby="gift-spotlight-title">
+            <div className="gift-spotlight glass">
+              {spotlightProduct.image && (
+                <div className="gift-spotlight-media">
+                  <img
+                    src={spotlightProduct.image.src}
+                    alt={spotlightProduct.image.alt}
+                    width={720}
+                    height={520}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+              )}
+              <div className="gift-spotlight-copy">
+                <p className="gift-spotlight-label"><Sparkle size={15} /> Gift Spotlight</p>
+                <h2 id="gift-spotlight-title">{productName(spotlightProduct)}</h2>
+                <p className="gift-spotlight-description">{spotlightProduct.description}</p>
+                <div className="gift-spotlight-footer">
+                  <strong className="gift-spotlight-price">
+                    {hasVerifiedPrice(spotlightProduct) ? money.format(spotlightProduct.priceUsd) : 'Price unverified'}
+                  </strong>
+                  <a className="button gift-spotlight-button" href={spotlightProduct.amazonUrl} target="_blank" rel="noopener noreferrer">
+                    View on Amazon <span className="sr-only">for {productName(spotlightProduct)}</span><ArrowUpRight size={17} />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
 
           <section className="catalog-section site-width" id="gifts" aria-labelledby="catalog-title" tabIndex={-1}>
             <div className="catalog-heading">
