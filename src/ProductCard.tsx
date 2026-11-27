@@ -38,7 +38,11 @@ export function ProductCard({
   const Placeholder = categoryIcons[product.category ?? ''] ?? Gift
 
   return (
-    <article className="gift-card glass" aria-labelledby={`gift-${product.id}`} data-product={product.id}>
+    <article
+      className={`gift-card glass ${purchased ? 'is-purchased' : ''}`}
+      aria-labelledby={`gift-${product.id}`}
+      data-product={product.id}
+    >
       <div className={`product-media ${product.image && !imageFailed ? 'has-photo' : ''}`}>
         {product.image && !imageFailed ? (
           <button className="product-preview" type="button" aria-label={`Preview image of ${name}`} onClick={() => onPreview(product)}>
@@ -105,7 +109,7 @@ export function ProductCard({
           </label>
           <label>
             <input type="checkbox" checked={purchased} onChange={() => toggle('purchased', product.id)} />
-            Purchased <span className="sr-only">{name}</span>
+            Bought <span className="sr-only">{name}</span>
           </label>
         </div>
         <a className="button amazon-button" href={product.amazonUrl} target="_blank" rel="noopener noreferrer">

@@ -11,7 +11,8 @@ interface Preferences {
   purchased: string[]
 }
 
-const defaults: Preferences = { theme: 'dark', snow: true, selected: [], purchased: [] }
+const purchasedHdmiCableId = 'B07TDH11BJ'
+const defaults: Preferences = { theme: 'dark', snow: true, selected: [], purchased: [purchasedHdmiCableId] }
 
 function readProductIds(value: unknown): string[] {
   if (!Array.isArray(value)) return []

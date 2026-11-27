@@ -77,7 +77,7 @@ function PrintList({ selected, purchased }: { selected: string[]; purchased: str
                   {verified ? money.format(product.priceUsd) : 'Unverified'}
                   {verified && <small>{priceDate.format(new Date(product.priceVerifiedOn))}</small>}
                 </td>
-                <td>{[selected.includes(product.id) && 'Selected', purchased.includes(product.id) && 'Purchased'].filter(Boolean).join(', ') || '☐'}</td>
+                <td>{[selected.includes(product.id) && 'Selected', purchased.includes(product.id) && 'Bought'].filter(Boolean).join(', ') || '☐'}</td>
               </tr>
             )
           })}
