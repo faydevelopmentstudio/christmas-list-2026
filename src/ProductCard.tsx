@@ -15,6 +15,7 @@ const categoryIcons: Record<string, typeof Gift> = {
   'Cables & connectivity': Plug,
   'Home & living': Gift,
   'Technology & storage': HardDrive,
+  'Networking & Connectivity': Plug,
 }
 
 type ProductImage = NonNullable<Product['image']>

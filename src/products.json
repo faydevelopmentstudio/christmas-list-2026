@@ -619,5 +619,66 @@
       "label": "Titan Gauntlets product details",
       "url": "https://titangauntlets.com/products/t-a-n-n-i-s-ai-mrk-1"
     }
+  },
+  {
+    "id": "TL-PA4010-KIT",
+    "amazonUrl": "https://a.co/d/00vOI12p",
+    "name": "TP-Link AV600 Powerline Ethernet Adapter Kit",
+    "brand": "TP-Link",
+    "category": "Networking & Connectivity",
+    "configuration": "White · Kit of 2 adapters",
+    "description": "Extends Ethernet connectivity through existing household electrical wiring without requiring additional Ethernet wiring between rooms. Features plug-and-play connectivity, compact construction, and power-saving functionality.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "TL-PA4010 KIT"
+      },
+      {
+        "label": "Color",
+        "value": "White"
+      },
+      {
+        "label": "Included adapters",
+        "value": "2"
+      },
+      {
+        "label": "Powerline transfer rate",
+        "value": "Up to 600 Mbps"
+      },
+      {
+        "label": "Ethernet port speed",
+        "value": "100 Mbps"
+      },
+      {
+        "label": "Original price",
+        "value": "$39.99"
+      },
+      {
+        "label": "Discount",
+        "value": "46%"
+      },
+      {
+        "label": "Availability",
+        "value": "In stock at the time of the price screenshot"
+      }
+    ],
+    "image": {
+      "src": "art/tp-link-av600-powerline-adapter-kit.jpg",
+      "alt": "TP-Link AV600 Powerline Starter Kit with two white Ethernet powerline adapters",
+      "source": {
+        "label": "Photo from TP-Link",
+        "url": "https://www.tp-link.com/us/home-networking/powerline/tl-pa4010-kit/"
+      }
+    },
+    "priceUsd": 21.59,
+    "priceVerifiedOn": "2026-11-29",
+    "priceSource": {
+      "label": "Amazon price from supplied screenshot",
+      "url": "https://a.co/d/00vOI12p"
+    },
+    "detailsSource": {
+      "label": "TP-Link product details",
+      "url": "https://www.tp-link.com/us/home-networking/powerline/tl-pa4010-kit/"
+    }
   }
 ]
