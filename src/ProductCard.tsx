@@ -3,7 +3,9 @@ import {
   ArrowUpRight, Camera, ChevronDown, CircleCheck, Clock3, Expand, Gift,
   HardDrive, Keyboard, LampDesk, Plug, X,
 } from 'lucide-react'
-import { hasVerifiedPrice, money, priceDate, priceTierFor, productName } from './catalog'
+import {
+  hasVerifiedPrice, money, priceDate, priceTierFor, productName, productPurchaseLabel, productPurchaseUrl,
+} from './catalog'
 import type { Product } from './catalog'
 
 const categoryIcons: Record<string, typeof Gift> = {
@@ -62,7 +64,7 @@ export function ProductCard({
         ) : (
           <div className="photo-placeholder">
             <Placeholder size={44} strokeWidth={1.15} aria-hidden="true" />
-            <span><Camera size={13} /> Photo on Amazon</span>
+            <span><Camera size={13} /> Product photo unavailable</span>
           </div>
         )}
         {tier && <span className="price-tier" data-tone={tier.tone}>{tier.name}</span>}
@@ -70,7 +72,7 @@ export function ProductCard({
 
       <div className="gift-body">
         <p className="product-category">{product.category ?? 'Category pending'}</p>
-        <h4 id={`gift-${product.id}`}>{product.name ?? `Amazon gift · ${product.id}`}</h4>
+        <h4 id={`gift-${product.id}`}>{product.name ?? `Gift item · ${product.id}`}</h4>
         <p className="product-configuration">
           {[product.brand, product.configuration].filter(Boolean).join(' · ') || 'Brand and configuration pending'}
         </p>
@@ -88,7 +90,7 @@ export function ProductCard({
         <details className="product-details">
           <summary>Specifications <ChevronDown size={17} /></summary>
           <dl>
-            <div><dt>Amazon ID</dt><dd>{product.id}</dd></div>
+            <div><dt>{product.amazonUrl ? 'Amazon ID' : 'Product ID'}</dt><dd>{product.id}</dd></div>
             {product.specs.map(({ label, value }) => (
               <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
             ))}
@@ -97,7 +99,7 @@ export function ProductCard({
           {product.specs.length === 0 && <p>Specifications need manual entry.</p>}
           {!priced && <p>Price and verification date need manual entry.</p>}
           <div className="product-sources">
-            {product.detailsSource && product.detailsSource.url !== product.amazonUrl && (
+            {product.detailsSource && product.detailsSource.url !== productPurchaseUrl(product) && (
               <a href={product.detailsSource.url} target="_blank" rel="noreferrer">{product.detailsSource.label} <ArrowUpRight size={13} /></a>
             )}
             {priced && <a href={product.priceSource.url} target="_blank" rel="noreferrer">{product.priceSource.label} <ArrowUpRight size={13} /></a>}
@@ -113,8 +115,8 @@ export function ProductCard({
             Bought <span className="sr-only">{name}</span>
           </label>
         </div>
-        <a className="button amazon-button" href={product.amazonUrl} target="_blank" rel="noopener noreferrer">
-          View on Amazon <span className="sr-only">for {name}</span><ArrowUpRight size={16} />
+        <a className="button amazon-button" href={productPurchaseUrl(product)} target="_blank" rel="noopener noreferrer">
+          {productPurchaseLabel(product)} <span className="sr-only">for {name}</span><ArrowUpRight size={16} />
         </a>
       </div>
     </article>

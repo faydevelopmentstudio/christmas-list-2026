@@ -1,6 +1,6 @@
 # My 2026 Christmas List
 
-A Christmas gift catalog with eight active Amazon gifts, a local shopping checklist, and a burrito request. The site runs entirely in the browser on GitHub Pages.
+A Christmas gift catalog with nine active gifts, a local shopping checklist, and a burrito request. The site runs entirely in the browser on GitHub Pages.
 
 After deployment, the project will be available at `https://rfaymsasd-droid.github.io/christmas-list-2026/`.
 
@@ -17,16 +17,16 @@ Open the address Vite prints, including the `/christmas-list-2026/` path. Run `n
 
 ## Update the gifts
 
-The catalog lives in [`src/products.json`](src/products.json). Each entry uses the Amazon product ID as its stable `id` and keeps the original short link in `amazonUrl`. Update the name, brand, category, configuration, description, and `specs` for the linked variant.
+The catalog lives in [`src/products.json`](src/products.json). Amazon entries use the Amazon product ID as their stable `id` and keep the original short link in `amazonUrl`. Other stores can use a product-specific `id`, `purchaseUrl`, and `purchaseLabel`. Update the name, brand, category, configuration, description, and `specs` for the linked product.
 
 Products assigned to the Bin in `src/catalog.ts` stay in the source data for possible restoration but are excluded from active gift counts, estimates, filters, search, and shopping progress.
 
-- For a verified US Amazon price, enter a numeric `priceUsd`, the observation date in `priceVerifiedOn` (YYYY-MM-DD), and a `priceSource` with a label and link. Leave these fields `null` when manual verification is needed.
-- Add `detailsSource` for product specifications. For an image available to embed, enter an HTTPS `src`, a descriptive `alt`, and a source link. Entries with a missing image link to their Amazon listing through the purchase button.
+- For a verified price, enter a numeric `priceUsd`, the observation date in `priceVerifiedOn` (YYYY-MM-DD), and a `priceSource` with a label and link. Leave these fields `null` when manual verification is needed or sources conflict.
+- Add `detailsSource` for product specifications. For an image available to embed, enter an HTTPS `src`, a descriptive `alt`, and a source link. Entries with a missing image link to their merchant through the purchase button.
 - Verified prices sort numerically by default. The catalog puts prices below $25 in Stocking Stuffers, $25 to under $75 in Affordable Gifts, $75 to under $150 in Mid-Range Gifts, and $150 or more in Premium Gifts.
-- Price data is a snapshot. Amazon prices can change and the list excludes taxes and shipping. The site excludes gifts without a verified price from its estimates.
+- Price data is a snapshot. Prices can change and the list excludes taxes and shipping. The site excludes gifts without a verified price from its estimates.
 
-The initial catalog resolves all eight supplied links to US Amazon product IDs. Displayed prices have dated source links in the gift specifications. When the current price could not be confirmed, the gift appears under **Prices to confirm**. Use the original Amazon link to confirm the price, availability, and selected variant before buying.
+Displayed prices have dated source links in the gift specifications. When the current price could not be confirmed, the gift appears under **Prices to confirm**. Confirm the price, availability, and selected variant with the merchant before buying.
 
 ## Browser behavior
 

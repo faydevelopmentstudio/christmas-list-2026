@@ -7,7 +7,9 @@ export interface Source {
 
 export interface Product {
   id: string
-  amazonUrl: string
+  amazonUrl?: string
+  purchaseUrl?: string
+  purchaseLabel?: string
   name: string | null
   brand: string | null
   description: string | null
@@ -70,7 +72,17 @@ export function sumPrices(items: readonly PricedProduct[]) {
 }
 
 export function productName(product: Product) {
-  return product.name ?? 'Amazon gift'
+  return product.name ?? 'Gift item'
+}
+
+export function productPurchaseUrl(product: Product) {
+  const url = product.purchaseUrl ?? product.amazonUrl
+  if (!url) throw new Error(`Gift ${product.id} is missing its purchase URL.`)
+  return url
+}
+
+export function productPurchaseLabel(product: Product) {
+  return product.purchaseLabel ?? 'View on Amazon'
 }
 
 export function matchesSearch(product: Product, query: string) {

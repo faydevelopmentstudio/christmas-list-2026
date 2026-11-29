@@ -7,7 +7,7 @@ import {
 import { useReducedMotion } from 'motion/react'
 import {
   binProducts, hasVerifiedPrice, matchesSearch, money, pendingProducts, priceDate, pricedProducts,
-  priceTierFor, priceTiers, productName, products, sumPrices,
+  priceTierFor, priceTiers, productName, productPurchaseLabel, productPurchaseUrl, products, sumPrices,
 } from './catalog'
 import type { Product } from './catalog'
 import { art, BurritoSection, Countdown, Hero, Snowfall, Wordmark } from './Festive'
@@ -17,7 +17,7 @@ import { usePreferences } from './preferences'
 const total = sumPrices(pricedProducts)
 const totalText = pricedProducts.length ? money.format(total) : 'Awaiting prices'
 const priceCoverage = `${pricedProducts.length} of ${products.length} prices verified`
-const priceDisclaimer = 'Amazon prices may change. Displayed prices are in USD and exclude applicable taxes and shipping.'
+const priceDisclaimer = 'Prices may change. Displayed prices are in USD and exclude applicable taxes and shipping.'
 const low = pricedProducts.at(0)
 const high = pricedProducts.at(-1)
 const categories = [...new Set(
@@ -84,9 +84,9 @@ function PrintList({ selected, purchased }: { selected: string[]; purchased: str
             return (
               <tr key={product.id}>
                 <td>
-                  <strong>{product.name ?? `Amazon gift · ${product.id}`}</strong>
+                  <strong>{product.name ?? `Gift item · ${product.id}`}</strong>
                   {product.configuration && <small>{product.configuration}</small>}
-                  <small>{product.amazonUrl}</small>
+                  <small>{productPurchaseUrl(product)}</small>
                 </td>
                 <td>
                   {verified ? money.format(product.priceUsd) : 'Unverified'}
@@ -259,8 +259,8 @@ export function App() {
                   <strong className="gift-spotlight-price">
                     {hasVerifiedPrice(spotlightProduct) ? money.format(spotlightProduct.priceUsd) : 'Price unverified'}
                   </strong>
-                  <a className="button gift-spotlight-button" href={spotlightProduct.amazonUrl} target="_blank" rel="noopener noreferrer">
-                    View on Amazon <span className="sr-only">for {productName(spotlightProduct)}</span><ArrowUpRight size={17} />
+                  <a className="button gift-spotlight-button" href={productPurchaseUrl(spotlightProduct)} target="_blank" rel="noopener noreferrer">
+                    {productPurchaseLabel(spotlightProduct)} <span className="sr-only">for {productName(spotlightProduct)}</span><ArrowUpRight size={17} />
                   </a>
                 </div>
               </div>

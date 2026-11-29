@@ -500,5 +500,121 @@
       "label": "Amazon product details",
       "url": "https://www.amazon.com/dp/B0D3F3MWSY"
     }
+  },
+  {
+    "id": "B0CH1DZBGP",
+    "amazonUrl": "https://a.co/d/0hFgyyT8",
+    "name": "BTXETUEL SayoDevice O3C++ OSU Keyboard Rapid Trigger Hall Switches Magnetic Linear Switches Keyboard with Knob and Screen, Copy Paste, Shotcut, Macro Hotswap Mini Keypad (White)",
+    "brand": "BTXETUEL",
+    "category": "Computer accessories",
+    "configuration": "White",
+    "description": "A compact gaming keypad with Hall-effect magnetic switches, a customizable display and knob, and an 8,000 Hz USB connection.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "SayoDevice O3C++"
+      },
+      {
+        "label": "Keys and switches",
+        "value": "4+4 keys with 4 replaceable Hall-effect magnetic linear switches"
+      },
+      {
+        "label": "Display",
+        "value": "0.96-inch IPS color screen, 160 × 80 resolution"
+      },
+      {
+        "label": "Controls",
+        "value": "Customizable knob and screen text"
+      },
+      {
+        "label": "Connection",
+        "value": "USB-C, USB 2.0"
+      },
+      {
+        "label": "Polling rate",
+        "value": "Up to 8,000 Hz"
+      },
+      {
+        "label": "Compatibility",
+        "value": "PC, laptop, and desktop"
+      },
+      {
+        "label": "Availability",
+        "value": "In stock"
+      },
+      {
+        "label": "Price note",
+        "value": "$49.99 standard offer; $39.99 Prime-member offer"
+      }
+    ],
+    "image": {
+      "src": "https://m.media-amazon.com/images/I/71kU7nK81XL._AC_SL1500_.jpg",
+      "alt": "White BTXETUEL SayoDevice O3C++ gaming keypad with Hall-effect keys, a knob, and a color display",
+      "source": {
+        "label": "Photo from Amazon",
+        "url": "https://www.amazon.com/dp/B0CH1DZBGP"
+      }
+    },
+    "priceUsd": 49.99,
+    "priceVerifiedOn": "2026-11-29",
+    "priceSource": {
+      "label": "Amazon standard price; Prime offer $39.99",
+      "url": "https://www.amazon.com/dp/B0CH1DZBGP"
+    },
+    "detailsSource": {
+      "label": "Amazon product details",
+      "url": "https://www.amazon.com/dp/B0CH1DZBGP"
+    }
+  },
+  {
+    "id": "t-a-n-n-i-s-ai-mrk-1",
+    "purchaseUrl": "https://titangauntlets.com/products/t-a-n-n-i-s-ai-mrk-1",
+    "purchaseLabel": "View at Titan Gauntlets",
+    "name": "T.A.N.N.I.S AI MRK 1",
+    "brand": "Titan Gauntlets",
+    "category": "Technology & storage",
+    "configuration": "64 GB · Portable offline AI assistant",
+    "description": "A portable AI assistant stored on a 64 GB drive, with offline models and optional online features. Titan says it works with Windows, macOS, and Linux computers.",
+    "specs": [
+      {
+        "label": "Storage",
+        "value": "64 GB"
+      },
+      {
+        "label": "AI modes",
+        "value": "Four offline models; optional online mode"
+      },
+      {
+        "label": "Privacy",
+        "value": "Offline chats are processed on-device"
+      },
+      {
+        "label": "Compatibility",
+        "value": "Windows 10 or later, Intel or Apple Silicon macOS, and Linux Mint, Ubuntu, or SteamOS"
+      },
+      {
+        "label": "Availability",
+        "value": "The Shopify product variant is marked available"
+      },
+      {
+        "label": "Price note",
+        "value": "Official page advertises $84.99, while Shopify's product data lists $169.99; verify the checkout price"
+      }
+    ],
+    "image": {
+      "src": "https://cdn.shopify.com/s/files/1/0606/5546/8662/files/PLUG_AND_PLAY_INTO_ANY_PC_LAPTOP_NEEDED_5.png?v=1786819361&width=1000",
+      "alt": "T.A.N.N.I.S AI portable offline assistant product image from Titan Gauntlets",
+      "source": {
+        "label": "Photo from Titan Gauntlets",
+        "url": "https://titangauntlets.com/products/t-a-n-n-i-s-ai-mrk-1"
+      }
+    },
+    "priceUsd": null,
+    "priceVerifiedOn": null,
+    "priceSource": null,
+    "detailsSource": {
+      "label": "Titan Gauntlets product details",
+      "url": "https://titangauntlets.com/products/t-a-n-n-i-s-ai-mrk-1"
+    }
   }
 ]
