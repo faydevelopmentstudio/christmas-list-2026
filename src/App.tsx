@@ -25,9 +25,10 @@ const categories = [...new Set(
     .map(({ category }) => category)
     .filter((category): category is string => !!category),
 )].sort()
-const spotlightProduct: Product = (() => {
-  const product = products.find(({ id }) => id === 'B0GL125MWG')
-  if (!product) throw new Error('Gift spotlight product B0GL125MWG is missing from the active catalog.')
+const spotlightProduct = (() => {
+  const product = products.find(({ id }) => id === 't-a-n-n-i-s-ai-mrk-1')
+  if (!product) throw new Error('Gift spotlight product t-a-n-n-i-s-ai-mrk-1 is missing from the active catalog.')
+  if (!hasVerifiedPrice(product)) throw new Error('Gift spotlight product t-a-n-n-i-s-ai-mrk-1 needs a verified price.')
   return product
 })()
 const sponsors = [
@@ -66,8 +67,8 @@ function Dashboard() {
   )
 }
 
-const ascending = pricedProducts
-const descending = [...pricedProducts].reverse()
+const ascending = pricedProducts.filter(({ id }) => id !== spotlightProduct.id)
+const descending = [...ascending].reverse()
 
 function PrintList({ selected, purchased }: { selected: string[]; purchased: string[] }) {
   return (
@@ -79,7 +80,7 @@ function PrintList({ selected, purchased }: { selected: string[]; purchased: str
           <tr><th>Gift</th><th>Price</th><th>Checklist</th></tr>
         </thead>
         <tbody>
-          {[...ascending, ...pendingProducts].map((product) => {
+          {[spotlightProduct, ...ascending, ...pendingProducts].map((product) => {
             const verified = hasVerifiedPrice(product)
             return (
               <tr key={product.id}>
@@ -157,7 +158,7 @@ export function App() {
     }
   }
 
-  const sorted = sort === 'low' ? ascending : descending
+  const sorted = [spotlightProduct, ...(sort === 'low' ? ascending : descending)]
   const visiblePriced = sorted.filter((product) =>
     (category === 'all' || product.category === category) &&
     (range === 'all' || range === priceTierFor(product.priceUsd).tone) &&

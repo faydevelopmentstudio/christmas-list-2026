@@ -598,7 +598,7 @@
       },
       {
         "label": "Price note",
-        "value": "Official page advertises $84.99, while Shopify's product data lists $169.99; verify the checkout price"
+        "value": "$114.99 First Batch Edition; other offers on the page may differ, so confirm the edition at checkout"
       }
     ],
     "image": {
@@ -609,9 +609,12 @@
         "url": "https://titangauntlets.com/products/t-a-n-n-i-s-ai-mrk-1"
       }
     },
-    "priceUsd": null,
-    "priceVerifiedOn": null,
-    "priceSource": null,
+    "priceUsd": 114.99,
+    "priceVerifiedOn": "2026-11-29",
+    "priceSource": {
+      "label": "Titan Gauntlets First Batch Edition price",
+      "url": "https://titangauntlets.com/products/t-a-n-n-i-s-ai-mrk-1"
+    },
     "detailsSource": {
       "label": "Titan Gauntlets product details",
       "url": "https://titangauntlets.com/products/t-a-n-n-i-s-ai-mrk-1"
