@@ -7,6 +7,7 @@ export interface Source {
 
 export interface Product {
   id: string
+  list?: string
   amazonUrl?: string
   purchaseUrl?: string
   purchaseLabel?: string
@@ -29,10 +30,19 @@ type PricedProduct = Product & {
   priceSource: Source
 }
 
-const binProductIds = new Set(['B0DPGYKH7G', 'B07TDH11BJ', 'B0G8KLQ64L'])
-const catalogProducts: readonly Product[] = data
-export const products = catalogProducts.filter(({ id }) => !binProductIds.has(id))
-export const binProducts = catalogProducts.filter(({ id }) => binProductIds.has(id))
+export const allProducts: readonly Product[] = data
+export const products = allProducts.filter(({ list }) => list !== 'bin')
+export const binProducts = allProducts.filter(({ list }) => list === 'bin')
+
+export function getActiveProducts(restoredIds: readonly string[]) {
+  const restored = new Set(restoredIds)
+  return allProducts.filter(({ id, list }) => list !== 'bin' || restored.has(id))
+}
+
+export function getBinProducts(restoredIds: readonly string[]) {
+  const restored = new Set(restoredIds)
+  return allProducts.filter(({ id, list }) => list === 'bin' && !restored.has(id))
+}
 export const priceTiers = [
   { name: 'Stocking Stuffers', hint: 'Under $25', upper: 25, tone: 'sage' },
   { name: 'Affordable Gifts', hint: '$25 to under $75', upper: 75, tone: 'gold' },

@@ -144,6 +144,7 @@
   },
   {
     "id": "B0G8KLQ64L",
+    "list": "bin",
     "amazonUrl": "https://a.co/d/09oFCGsA",
     "name": "SanDisk Ultra 64 GB microSD UHS-I Card",
     "brand": "SanDisk",
@@ -291,6 +292,7 @@
   },
   {
     "id": "B07TDH11BJ",
+    "list": "bin",
     "amazonUrl": "https://a.co/d/0hYQg9AQ",
     "name": "Highwings 4K HDMI 2.0 Cable",
     "brand": "Highwings",
@@ -381,6 +383,7 @@
   },
   {
     "id": "B0DPGYKH7G",
+    "list": "bin",
     "amazonUrl": "https://a.co/d/0b4Tm65F",
     "name": "MINISFORUM DEG1 eGPU Dock",
     "brand": "MINISFORUM",
@@ -426,6 +429,7 @@
   },
   {
     "id": "B0D3F3MWSY",
+    "list": "bin",
     "amazonUrl": "https://www.amazon.com/dp/B0D3F3MWSY",
     "name": "MOVE SPEED Gold Dual-Interface USB-A and USB-C Flash Drive",
     "brand": "MOVE SPEED",
@@ -503,6 +507,7 @@
   },
   {
     "id": "B0CH1DZBGP",
+    "list": "bin",
     "amazonUrl": "https://a.co/d/0hFgyyT8",
     "name": "BTXETUEL SayoDevice O3C++ OSU Keyboard Rapid Trigger Hall Switches Magnetic Linear Switches Keyboard with Knob and Screen, Copy Paste, Shotcut, Macro Hotswap Mini Keypad (White)",
     "brand": "BTXETUEL",
@@ -622,6 +627,7 @@
   },
   {
     "id": "TL-PA4010-KIT",
+    "list": "bin",
     "amazonUrl": "https://a.co/d/00vOI12p",
     "name": "TP-Link AV600 Powerline Ethernet Adapter Kit",
     "brand": "TP-Link",
@@ -680,5 +686,20 @@
       "label": "TP-Link product details",
       "url": "https://www.tp-link.com/us/home-networking/powerline/tl-pa4010-kit/"
     }
+  },
+  {
+    "id": "B0GWQGLQS6",
+    "amazonUrl": "https://a.co/d/07aaPUxT",
+    "name": null,
+    "brand": null,
+    "category": null,
+    "configuration": null,
+    "description": null,
+    "specs": [],
+    "image": null,
+    "priceUsd": null,
+    "priceVerifiedOn": null,
+    "priceSource": null,
+    "detailsSource": null
   }
 ]

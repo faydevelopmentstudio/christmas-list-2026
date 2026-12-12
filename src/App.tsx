@@ -6,7 +6,7 @@ import {
 } from 'lucide-react'
 import { useReducedMotion } from 'motion/react'
 import {
-  binProducts, hasVerifiedPrice, matchesSearch, money, pendingProducts, priceDate, pricedProducts,
+  getActiveProducts, getBinProducts, hasVerifiedPrice, matchesSearch, money, priceDate,
   priceTierFor, priceTiers, productName, productPurchaseLabel, productPurchaseUrl, products, sumPrices,
 } from './catalog'
 import type { Product } from './catalog'
@@ -14,17 +14,7 @@ import { art, BurritoSection, Countdown, Hero, Snowfall, Wordmark } from './Fest
 import { ImagePreview, ProductCard } from './ProductCard'
 import { usePreferences } from './preferences'
 
-const total = sumPrices(pricedProducts)
-const totalText = pricedProducts.length ? money.format(total) : 'Awaiting prices'
-const priceCoverage = `${pricedProducts.length} of ${products.length} prices verified`
 const priceDisclaimer = 'Prices may change. Displayed prices are in USD and exclude applicable taxes and shipping.'
-const low = pricedProducts.at(0)
-const high = pricedProducts.at(-1)
-const categories = [...new Set(
-  products
-    .map(({ category }) => category)
-    .filter((category): category is string => !!category),
-)].sort()
 const spotlightProduct = (() => {
   const product = products.find(({ id }) => id === 't-a-n-n-i-s-ai-mrk-1')
   if (!product) throw new Error('Gift spotlight product t-a-n-n-i-s-ai-mrk-1 is missing from the active catalog.')
@@ -37,12 +27,28 @@ const sponsors = [
   { name: 'Arqyn', image: `${art}sponsors/arqyn.png`, alt: 'Teal-and-silver Arqyn logo' },
 ]
 
-function Dashboard() {
+function Dashboard({
+  itemCount,
+  totalText,
+  priceCoverage,
+  lowPrice,
+  lowName,
+  highPrice,
+  highName,
+}: {
+  itemCount: number
+  totalText: string
+  priceCoverage: string
+  lowPrice: string
+  lowName: string
+  highPrice: string
+  highName: string
+}) {
   return (
     <dl className="site-width dashboard glass" aria-label="Wish list overview">
       <div className="stat">
         <dt><Gift size={16} /> Total items</dt>
-        <dd className="stat-value">{products.length} <small>gifts</small></dd>
+        <dd className="stat-value">{itemCount} <small>gifts</small></dd>
       </div>
       <div className="stat">
         <dt><Wallet size={16} /> Estimated total</dt>
@@ -51,15 +57,15 @@ function Dashboard() {
       <div className="stat">
         <dt><ArrowDownWideNarrow size={16} /> Lowest verified</dt>
         <dd>
-          <span className="stat-value">{low ? money.format(low.priceUsd) : 'Pending'}</span>
-          {low && <span className="stat-note">{productName(low)}</span>}
+          <span className="stat-value">{lowPrice}</span>
+          {lowName && <span className="stat-note">{lowName}</span>}
         </dd>
       </div>
       <div className="stat">
         <dt><ArrowUpWideNarrow size={16} /> Highest verified</dt>
         <dd>
-          <span className="stat-value">{high ? money.format(high.priceUsd) : 'Pending'}</span>
-          {high && <span className="stat-note">{productName(high)}</span>}
+          <span className="stat-value">{highPrice}</span>
+          {highName && <span className="stat-note">{highName}</span>}
         </dd>
       </div>
       <Countdown />
@@ -67,20 +73,29 @@ function Dashboard() {
   )
 }
 
-const ascending = pricedProducts.filter(({ id }) => id !== spotlightProduct.id)
-const descending = [...ascending].reverse()
-
-function PrintList({ selected, purchased }: { selected: string[]; purchased: string[] }) {
+function PrintList({
+  selected,
+  purchased,
+  printableProducts,
+  totalText,
+  priceCoverage,
+}: {
+  selected: string[]
+  purchased: string[]
+  printableProducts: Product[]
+  totalText: string
+  priceCoverage: string
+}) {
   return (
     <div className="print-list">
       <h1>My 2026 Christmas List</h1>
-      <p>December 25, 2026 · {products.length} gifts</p>
+      <p>December 25, 2026 · {printableProducts.length} gifts</p>
       <table>
         <thead>
           <tr><th>Gift</th><th>Price</th><th>Checklist</th></tr>
         </thead>
         <tbody>
-          {[spotlightProduct, ...ascending, ...pendingProducts].map((product) => {
+          {printableProducts.map((product) => {
             const verified = hasVerifiedPrice(product)
             return (
               <tr key={product.id}>
@@ -105,7 +120,17 @@ function PrintList({ selected, purchased }: { selected: string[]; purchased: str
   )
 }
 
-function BinCard({ product }: { product: Product }) {
+function BinCard({
+  product,
+  purchased,
+  toggle,
+  onRestore,
+}: {
+  product: Product
+  purchased: boolean
+  toggle: (key: 'purchased', id: string) => void
+  onRestore: (id: string) => void
+}) {
   return (
     <article className="bin-card">
       {product.image && (
@@ -125,13 +150,22 @@ function BinCard({ product }: { product: Product }) {
         <h3>{productName(product)}</h3>
         {product.configuration && <p className="bin-card-configuration">{product.configuration}</p>}
         <p>{product.description}</p>
+        <div className="bin-card-actions">
+          <label>
+            <input type="checkbox" checked={purchased} onChange={() => toggle('purchased', product.id)} />
+            Bought <span className="sr-only">{productName(product)}</span>
+          </label>
+          <button className="button button-quiet" type="button" onClick={() => onRestore(product.id)}>
+            Restore to gift list <span className="sr-only">: {productName(product)}</span>
+          </button>
+        </div>
       </div>
     </article>
   )
 }
 
 export function App() {
-  const { preferences, toggleGift, toggleTheme, toggleSnow } = usePreferences()
+  const { preferences, toggleGift, restoreProduct, toggleTheme, toggleSnow } = usePreferences()
   const { theme, snow, selected, purchased } = preferences
   const reducedMotion = useReducedMotion()
   const [query, setQuery] = useState('')
@@ -140,6 +174,26 @@ export function App() {
   const [sort, setSort] = useState<'low' | 'high'>('low')
   const [preview, setPreview] = useState<Product | null>(null)
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'manual'>('idle')
+  const [restoreStatus, setRestoreStatus] = useState('')
+  const activeProducts = getActiveProducts(preferences.restored)
+  const activeBinProducts = getBinProducts(preferences.restored)
+  const pricedProducts = activeProducts.filter(hasVerifiedPrice).sort((a, b) => a.priceUsd - b.priceUsd)
+  const pendingProducts = activeProducts.filter((product) => !hasVerifiedPrice(product))
+  const total = sumPrices(pricedProducts)
+  const totalText = pricedProducts.length ? money.format(total) : 'Awaiting prices'
+  const priceCoverage = `${pricedProducts.length} of ${activeProducts.length} prices verified`
+  const low = pricedProducts.at(0)
+  const high = pricedProducts.at(-1)
+  const categories = [...new Set(
+    activeProducts
+      .map(({ category }) => category)
+      .filter((category): category is string => !!category),
+  )].sort()
+  const ascending = pricedProducts.filter(({ id }) => id !== spotlightProduct.id)
+  const descending = [...ascending].reverse()
+  const printableProducts = [spotlightProduct, ...ascending, ...pendingProducts]
+  const selectedActive = activeProducts.filter(({ id }) => selected.includes(id))
+  const purchasedActive = activeProducts.filter(({ id }) => purchased.includes(id))
 
   useEffect(() => {
     if (copyStatus !== 'copied') return
@@ -173,8 +227,8 @@ export function App() {
     : []
   const visibleCount = visiblePriced.length + pending.length
 
-  const selectedPriced = pricedProducts.filter(({ id }) => selected.includes(id))
-  const selectedPending = selected.length - selectedPriced.length
+  const selectedPriced = pricedProducts.filter(({ id }) => selectedActive.some((item) => item.id === id))
+  const selectedPending = selectedActive.length - selectedPriced.length
   const selectedTotal = selectedPending && !selectedPriced.length
     ? 'Awaiting prices'
     : money.format(sumPrices(selectedPriced))
@@ -192,9 +246,22 @@ export function App() {
     )
   }
 
+  function restoreBinProduct(id: string) {
+    const product = activeBinProducts.find((item) => item.id === id)
+    if (!product) return
+    restoreProduct(id)
+    setRestoreStatus(`${productName(product)} restored to the active gift list.`)
+  }
+
   return (
     <>
-      <PrintList selected={selected} purchased={purchased} />
+      <PrintList
+        selected={selected}
+        purchased={purchased}
+        printableProducts={printableProducts}
+        totalText={totalText}
+        priceCoverage={priceCoverage}
+      />
       <div className="screen-site">
         <a href="#gifts" className="skip-link">Skip to the gift list</a>
         {snow && !reducedMotion && <Snowfall />}
@@ -235,7 +302,17 @@ export function App() {
         </header>
 
         <main>
-          <Hero><Dashboard /></Hero>
+          <Hero>
+            <Dashboard
+              itemCount={activeProducts.length}
+              totalText={totalText}
+              priceCoverage={priceCoverage}
+              lowPrice={low ? money.format(low.priceUsd) : 'Pending'}
+              lowName={low ? productName(low) : ''}
+              highPrice={high ? money.format(high.priceUsd) : 'Pending'}
+              highName={high ? productName(high) : ''}
+            />
+          </Hero>
 
           <section className="gift-spotlight-section site-width" aria-labelledby="gift-spotlight-title">
             <div className="gift-spotlight glass">
@@ -338,14 +415,14 @@ export function App() {
                   <span>Selected gifts subtotal</span>
                   <strong>{selectedTotal}</strong>
                   <small>
-                    {selected.length} selected{selectedPending > 0 && ` · ${selectedPending} without a price`}
+                    {selectedActive.length} selected{selectedPending > 0 && ` · ${selectedPending} without a price`}
                   </small>
                 </div>
               </div>
-              <p className="purchase-count"><Check size={16} /> {purchased.length} of {products.length} purchased</p>
+              <p className="purchase-count"><Check size={16} /> {purchasedActive.length} of {activeProducts.length} purchased</p>
             </div>
 
-            <p className="result-count" role="status">Showing {visibleCount} of {products.length} gifts</p>
+            <p className="result-count" role="status">Showing {visibleCount} of {activeProducts.length} gifts</p>
             {visiblePriced.length > 0 && (
               <section className="gift-group" aria-labelledby="verified-title" data-tier="verified">
                 <div className="group-heading">
@@ -394,14 +471,25 @@ export function App() {
             </ul>
           </aside>
           </div>
-          {binProducts.length > 0 && (
-            <section className="bin-section site-width" aria-labelledby="bin-title">
-              <h2 id="bin-title">Bin</h2>
+          <section className="bin-section site-width" aria-labelledby="bin-or-bought-title">
+            <h2 id="bin-or-bought-title">Bin or Bought ({activeBinProducts.length})</h2>
+            {activeBinProducts.length > 0 ? (
               <div className="bin-grid">
-                {binProducts.map((product) => <BinCard key={product.id} product={product} />)}
+                {activeBinProducts.map((product) => (
+                  <BinCard
+                    key={product.id}
+                    product={product}
+                    purchased={purchased.includes(product.id)}
+                    toggle={toggleGift}
+                    onRestore={restoreBinProduct}
+                  />
+                ))}
               </div>
-            </section>
-          )}
+            ) : (
+              <p className="empty-state glass">No products in Bin or Bought.</p>
+            )}
+            <p className="sr-only" role="status">{restoreStatus}</p>
+          </section>
           <BurritoSection />
         </main>
         {preview?.image && <ImagePreview image={preview.image} onClose={() => setPreview(null)} />}

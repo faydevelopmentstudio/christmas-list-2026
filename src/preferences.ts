@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
-import { products } from './catalog'
+import { allProducts } from './catalog'
 
 const storageKey = 'christmas-list-2026:preferences'
-const productIds = new Set(products.map(({ id }) => id))
+const productIds = new Set(allProducts.map(({ id }) => id))
 
 interface Preferences {
   theme: 'dark' | 'light'
   snow: boolean
   selected: string[]
   purchased: string[]
+  restored: string[]
 }
 
-const defaults: Preferences = { theme: 'dark', snow: true, selected: [], purchased: [] }
+const defaults: Preferences = { theme: 'dark', snow: true, selected: [], purchased: [], restored: [] }
 
 function readProductIds(value: unknown): string[] {
   if (!Array.isArray(value)) return []
@@ -28,6 +29,7 @@ function readPreferences(): Preferences {
       snow: typeof value.snow === 'boolean' ? value.snow : defaults.snow,
       selected: readProductIds(value.selected),
       purchased: readProductIds(value.purchased),
+      restored: readProductIds(value.restored),
     }
   } catch {
     return defaults
@@ -54,6 +56,12 @@ export function usePreferences() {
     }))
   }
 
+  function restoreProduct(id: string) {
+    setPreferences((current) => current.restored.includes(id)
+      ? current
+      : { ...current, restored: [...current.restored, id] })
+  }
+
   function toggleTheme() {
     setPreferences((current) => ({ ...current, theme: current.theme === 'dark' ? 'light' : 'dark' }))
   }
@@ -62,5 +70,5 @@ export function usePreferences() {
     setPreferences((current) => ({ ...current, snow: !current.snow }))
   }
 
-  return { preferences, toggleGift, toggleTheme, toggleSnow }
+  return { preferences, toggleGift, restoreProduct, toggleTheme, toggleSnow }
 }
